@@ -1,0 +1,14 @@
+{
+  "name": "auto-website-controller-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud-hosted website navigation, refresh and scrolling controller",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "playwright": "^1.58.2"
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111f">
+<title>Auto Website Controller Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⚡</span><div><h1>AUTO WEB CONTROLLER</h1><p>REMOTE BROWSER AUTOMATION</p></div></div>
+  <span class="cloud"><i></i> CLOUD DASHBOARD</span>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">CONTROL CENTER / V1.0</p><h2>Website automation,<br><em>running in the cloud.</em></h2><p class="sub">Create browser tasks that keep running on your Render server while your phone is offline.</p></div>
+    <div class="hero-icon">◎</div>
+  </section>
+
+  <section class="panel auth-panel">
+    <div class="section-title"><div><span class="num">01</span><h3>Server connection</h3></div><span id="connection" class="pill muted">NOT CONNECTED</span></div>
+    <label>Cloud service URL</label>
+    <input id="serverUrl" placeholder="https://your-app.onrender.com" autocomplete="url">
+    <label>Admin token</label>
+    <input id="token" type="password" placeholder="Your ADMIN_TOKEN" autocomplete="off">
+    <button id="connectBtn" class="btn primary">Connect dashboard ↗</button>
+    <p class="hint">Your token is kept only in this page session. Do not share it.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><div><span class="num">02</span><h3>Private network</h3></div><span id="meshStatus" class="pill muted">NOT CONFIGURED</span></div>
+    <p class="sub">Secure private access between your phone and your cloud server can be configured separately through Altare Mesh, if your Altare plan and server support it.</p>
+    <div class="network-info">
+      <div><b>Connection type</b><span>Private mesh / device-to-server access</span></div>
+      <div><b>VPN exit locations</b><span>Not provided by this dashboard. Server region depends on your cloud provider.</span></div>
+      <div><b>Root / Shizuku</b><span>This web dashboard cannot access Android root or Shizuku APIs. A separate Android app would be required.</span></div>
+    </div>
+    <a class="btn primary link-btn" href="https://console.altare.gg/" target="_blank" rel="noopener noreferrer">Open Altare Console ↗</a>
+    <p class="hint">This panel does not create a VPN tunnel or change your public IP. Do not enter VPN keys or private credentials here. Configure only provider-supported private networking in your cloud account.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><div><span class="num">03</span><h3>Create automation</h3></div><span class="pill">MAX 5 TASKS</span></div>
+    <form id="taskForm">
+      <label>Website URL</label>
+      <input id="url" type="url" placeholder="https://example.com" required>
+      <div class="two">
+        <div><label>Refresh interval (seconds)</label><input id="refresh" type="number" min="60" max="86400" value="300" required></div>
+        <div><label>Scroll interval (seconds)</label><input id="scrollTime" type="number" min="5" max="3600" value="10" required></div>
+      </div>
+      <div class="two">
+        <div><label>Scroll distance (pixels)</label><input id="pixels" type="number" min="50" max="1500" value="350"></div>
+        <div><label>Scroll direction</label><select id="direction"><option value="down">Down</option><option value="up">Up</option></select></div>
+      </div>
+      <label class="check"><input id="autoScroll" type="checkbox" checked><span><b>Enable automatic scrolling</b><small>Scrolls the remote browser page at the interval above.</small></span></label>
+      <button class="btn primary" type="submit">＋ Create task</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><div><span class="num">04</span><h3>Active tasks</h3></div><button id="refreshBtn" class="btn ghost small">↻ Sync</button></div>
+    <div id="tasks" class="tasks"><div class="empty">Connect to your server to load tasks.</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title"><div><span class="num">05</span><h3>Activity log</h3></div></div>
+    <div id="logs" class="logs"><p class="empty">No activity yet.</p></div>
+  </section>
+
+  <aside class="notice"><b>Important</b><p>Use this only on websites you are allowed to access. Respect site terms and rate limits. Refresh is limited to once per 60 seconds, and each account can run up to five tasks. Some sites may block automated browsers or require a normal user session.</p></aside>
+</main>
+<footer>Auto Website Controller Pro · Cloud + Node.js + Playwright</footer>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
